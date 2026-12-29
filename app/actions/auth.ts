@@ -25,6 +25,8 @@ export async function signUp(_: FormState, f: FormData): Promise<FormState> {
   const { data: made, error } = await s.auth.signUp({ email: to, password: pass, options: { data, emailRedirectTo: `${SITE.url}/auth/callback?next=${encodeURIComponent(next)}` } })
   if (error) {
     if (error.code === 'weak_password') return { error: 'Please check the marked fields.', fields: { password: 'That password is too easy to guess. Try a longer one.' } }
+    if (error.code === 'email_address_invalid') return { error: 'Please check the marked fields.', fields: { email: 'We can’t send to this address. Check it for typing mistakes.' } }
+    if (error.code === 'email_address_not_authorized') return { error: 'We can’t send emails to new people yet. Please come back soon.' }
     if (error.status === 429) return { error: 'Too many attempts. Please wait a few minutes and try again.' }
     console.error('[signup]', error); return { error: 'We could not create your postbox. Please try again.' }
   }
