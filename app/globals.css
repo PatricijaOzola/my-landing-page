@@ -1,0 +1,122 @@
+@import '@fontsource/rosarivo/400.css';
+@import '@fontsource/rosarivo/400-italic.css';
+@import '@fontsource-variable/figtree';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/marck-script/400.css';
+@import '@fontsource/dancing-script/500.css';
+@import '@fontsource/kalam/400.css';
+@import '@fontsource/courier-prime/400.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #fffaf1;
+  --color-cream: #f8eddc;
+  --color-sand: #ecdcc5;
+  --color-blush: #efc9c0;
+  --color-rose: #d98d8b;
+  --color-burgundy: #6b1f32;
+  --color-wine: #4a1424;
+  --color-gold: #c99c4f;
+  --color-cocoa: #6b4a3d;
+  --color-ink: #35201b;
+  --font-display: 'Rosarivo', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --shadow-paper: 0 1px 1px rgb(74 20 36 / .08), 0 8px 20px -8px rgb(74 20 36 / .28);
+  --shadow-lift: 0 2px 3px rgb(74 20 36 / .1), 0 22px 40px -18px rgb(74 20 36 / .5);
+}
+
+@layer base {
+  html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-ivory); color: var(--color-ink); font: 400 1rem/1.55 var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; }
+  h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.25rem); letter-spacing: -.01em; }
+  h2 { font-size: clamp(1.55rem, 1.3rem + 1.1vw, 2.1rem); }
+  h3 { font-size: 1.25rem; }
+  p { text-wrap: pretty; }
+  button, a, summary, label[for] { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 3px; }
+  ::selection { background: var(--color-blush); }
+}
+
+@layer components {
+  .page { width: 100%; max-width: 1180px; margin-inline: auto; padding: clamp(24px, 4vw, 48px) max(20px, env(safe-area-inset-left)) 72px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: .55rem 1.25rem; border-radius: 5px;
+    font-weight: 600; text-align: center; line-height: 1.2; background: var(--color-burgundy); color: var(--color-ivory); transition: background .15s, transform .15s; }
+  .btn:hover { background: var(--color-wine); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled, .btn[aria-disabled=true] { opacity: .5; cursor: not-allowed; }
+  .btn-quiet { background: transparent; color: var(--color-burgundy); box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn-quiet:hover { background: var(--color-cream); color: var(--color-wine); }
+  .btn-light { background: var(--color-ivory); color: var(--color-burgundy); }
+  .btn-light:hover { background: var(--color-cream); }
+  .btn-small { min-height: 44px; padding: .35rem .9rem; font-size: .94rem; }
+  .link { color: var(--color-burgundy); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .link:hover { text-decoration-thickness: 2px; }
+
+  .field { display: grid; gap: .35rem; }
+  .field > label, .field > .label, .label { font-weight: 600; font-size: .95rem; }
+  .input { width: 100%; min-height: 46px; padding: .55rem .8rem; background: #fff; border: 1.5px solid #d9c3ad; border-radius: 5px; font-size: 1rem; color: var(--color-ink); }
+  .input:focus { outline: none; border-color: var(--color-burgundy); box-shadow: 0 0 0 3px rgb(201 156 79 / .35); }
+  .input[aria-invalid=true] { border-color: #b3261e; }
+  textarea.input { min-height: 8rem; resize: vertical; line-height: 1.5; }
+  .hint { font-size: .9rem; color: var(--color-cocoa); }
+  .check { display: flex; gap: .7rem; align-items: flex-start; }
+  .check input { width: 1.3rem; height: 1.3rem; margin-top: .12rem; flex: none; accent-color: var(--color-burgundy); }
+  .notice { padding: .8rem 1rem; border-radius: 5px; background: var(--color-cream); }
+  .notice-bad { background: #fbe3dd; color: #7d1a14; }
+  .notice-good { background: #e4e8cf; color: #37451f; }
+
+  .chip { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .95rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px #d9c3ad; font-size: .95rem; font-weight: 500; white-space: nowrap; background: #fff; }
+  .chip:hover { box-shadow: inset 0 0 0 1.5px var(--color-burgundy); }
+  .chip[aria-pressed=true], .chip[aria-current], .chip:has(input:checked) { background: var(--color-burgundy); color: var(--color-ivory); box-shadow: none; }
+  .chip:has(:focus-visible) { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+  .row-scroll { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 4px 20px; }
+  .row-scroll > * { flex: none; }
+
+  .tag { display: inline-flex; align-items: center; padding: .08rem .5rem; border-radius: 3px; font-size: .82rem; font-weight: 600; background: var(--color-sand); color: var(--color-cocoa); }
+}
+
+/* Handwriting and paper: the choices people make in the letter editor */
+.font-caveat { font-family: 'Caveat', cursive; font-size: 1.5em; line-height: 1.32; }
+.font-marck { font-family: 'Marck Script', cursive; font-size: 1.3em; line-height: 1.5; }
+.font-dancing { font-family: 'Dancing Script', cursive; font-size: 1.32em; line-height: 1.5; }
+.font-kalam { font-family: 'Kalam', cursive; font-size: 1.08em; line-height: 1.7; }
+.font-courier { font-family: 'Courier Prime', monospace; font-size: 1em; line-height: 1.7; }
+.font-rosarivo { font-family: 'Rosarivo', serif; font-size: 1.06em; line-height: 1.65; }
+
+.paper { background-color: #fffaf0; }
+.paper-lined { background-color: #fffdf6; background-image: repeating-linear-gradient(transparent 0 31px, #c7d3da 31px 32px); }
+.paper-blush { background-color: #f9e2da; }
+.paper-kraft { background-color: #d9bd98; }
+.paper-grid { background-color: #fbfaf4; background-image: linear-gradient(#e2ddcf 1px, transparent 1px), linear-gradient(90deg, #e2ddcf 1px, transparent 1px); background-size: 20px 20px; }
+.paper-gilt { background-color: #fffaf0; box-shadow: inset 0 0 0 9px #fffaf0, inset 0 0 0 10.5px #c99c4f, inset 0 0 0 14px #fffaf0, inset 0 0 0 14.7px #c99c4f; }
+
+/* Opening a letter */
+.stage { perspective: 1500px; }
+.env3d { position: relative; width: min(88vw, 460px); aspect-ratio: 3 / 2; margin-inline: auto; transform-style: preserve-3d; }
+.env3d .flap { position: absolute; inset: 0 0 auto; transform-origin: top; transition: transform .75s cubic-bezier(.5, 0, .2, 1), z-index 0s .38s; z-index: 4; }
+.env3d .seal { position: absolute; left: 50%; top: 56%; z-index: 5; width: 19%; transform: translate(-50%, -50%); transition: transform .45s ease-in, opacity .45s ease-in; }
+.env3d .sheet { position: absolute; left: 6%; right: 6%; top: 6%; bottom: 6%; z-index: 2; border-radius: 3px; transition: transform .95s .65s cubic-bezier(.3, .1, .2, 1); }
+.env3d .front { position: absolute; inset: 0; z-index: 3; }
+.env3d[data-open=true] .flap { transform: rotateX(180deg); z-index: 1; }
+.env3d[data-open=true] .seal { transform: translate(-50%, 60%) rotate(24deg) scale(.7); opacity: 0; }
+.env3d[data-open=true] .sheet { transform: translateY(-62%); }
+.env3d[data-gone=true] { opacity: 0; transform: translateY(40px); transition: opacity .4s, transform .5s; }
+.breathe { animation: breathe 3.4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: translateY(-6px); } }
+
+.unfold { animation: unfold .8s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes unfold { from { opacity: 0; transform: translateY(46px) scale(.96); } }
+
+.cardbook { perspective: 1800px; }
+.cardbook .leaf { transform-origin: left; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.4, 0, .2, 1); }
+.cardbook .leaf > * { backface-visibility: hidden; }
+
+.drop { animation: drop .9s cubic-bezier(.4, 0, .5, 1) both; }
+@keyframes drop { 0% { transform: translateY(-130px) rotate(-5deg); opacity: 0; } 25% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}

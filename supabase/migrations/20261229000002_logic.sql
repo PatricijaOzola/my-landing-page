@@ -426,6 +426,17 @@ language sql stable security definer set search_path = '' as $$
     and not exists (select 1 from public.sent_notifications s where s.key = k.key);
 $$;
 
+-- Friends' shared birthdays for someone's calendar feed.
+create function public.calendar_birthdays(p_user uuid) returns table (id uuid, first_name text, month int, day int)
+language sql stable security definer set search_path = '' as $$
+  select p.id, p.first_name, extract(month from x.birthday)::int, extract(day from x.birthday)::int
+  from public.friendships f
+  join public.profiles p on p.id = case when f.requester_id = p_user then f.addressee_id else f.requester_id end
+  join public.profile_private x on x.user_id = p.id
+  where f.status = 'accepted' and p_user in (f.requester_id, f.addressee_id)
+    and x.birthday_visibility = 'friends' and x.birthday is not null;
+$$;
+
 -- Letters abandoned at checkout. Returns the files to erase.
 create function public.sweep_unsent() returns setof text
 language plpgsql security definer set search_path = '' as $$
@@ -433,6 +444,9 @@ begin
   return query select m.path from public.letter_media m join public.letters l on l.id = m.letter_id
     where l.sent_at is null and l.created_at < now() - interval '3 days';
   delete from public.letters where sent_at is null and created_at < now() - interval '3 days';
+  -- photos uploaded for a letter that was never finished
+  return query select o.name from storage.objects o where o.bucket_id = 'letter-media' and o.created_at < now() - interval '1 day'
+    and not exists (select 1 from public.letter_media m where m.path = o.name) limit 500;
 end $$;
 
 -- Runs before an account is deleted. Letters that reached someone belong to them and stay,
@@ -505,7 +519,7 @@ grant execute on function public.username_available(text), public.postbox_page(t
 grant execute on function public.search_people(text), public.request_friend(text, text), public.respond_to_friend(uuid, boolean),
   public.remove_friend(uuid), public.my_friends(), public.create_letter(jsonb), public.open_letter(uuid), public.mailbox_counts(),
   public.withdraw_letter(uuid), public.remove_letter(uuid), public.claim_letter(text) to authenticated;
-grant execute on function public.post_letter(uuid), public.due_reminders(), public.due_letter_emails(), public.sweep_unsent(),
+grant execute on function public.post_letter(uuid), public.due_reminders(), public.due_letter_emails(), public.sweep_unsent(), public.calendar_birthdays(uuid),
   public.prepare_account_deletion(uuid, boolean) to service_role;
 
 ------------------------------------------------------------------------------------------------

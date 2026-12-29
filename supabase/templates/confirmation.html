@@ -2,7 +2,7 @@
   <div style="max-width:480px;margin:auto;background:#fffaf1;padding:36px 32px">
     <h1 style="font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 16px;color:#6b1f32">Your postbox is nearly ready</h1>
     <p style="font-size:16px;line-height:1.6;margin:0 0 24px">Confirm this is your email address and we will put your name on the door.</p>
-    <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next={{ .RedirectTo }}" style="display:inline-block;background:#6b1f32;color:#fffaf1;padding:13px 22px;text-decoration:none;border-radius:4px;font-family:Arial,sans-serif;font-size:15px">Confirm and open my postbox</a>
+    <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email" style="display:inline-block;background:#6b1f32;color:#fffaf1;padding:13px 22px;text-decoration:none;border-radius:4px;font-family:Arial,sans-serif;font-size:15px">Confirm and open my postbox</a>
     <p style="font-size:14px;line-height:1.6;margin:24px 0 0;color:#6d5148">If you did not ask for this, you can ignore it.</p>
   </div>
 </div>
