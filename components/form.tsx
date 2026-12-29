@@ -25,7 +25,7 @@ export function Field({ label, hint, error, id, prefix, ...input }: { label: str
   const key = id ?? input.name!
   return (
     <div className="field"><label htmlFor={key}>{label}</label>
-      <div className="flex">{prefix && <span className="flex items-center rounded-l border-[1.5px] border-r-0 border-[#d9c3ad] bg-cream px-3 text-cocoa">{prefix}</span>}
+      <div className="flex">{prefix && <span className="flex items-center rounded-l border-[1.5px] border-r-0 border-[#d9c3ad] bg-cream px-3 whitespace-nowrap text-cocoa max-sm:px-2 max-sm:text-[13px]">{prefix}</span>}
         <input id={key} className={`input ${prefix ? 'rounded-l-none' : ''}`} aria-invalid={error ? true : undefined} aria-describedby={hint || error ? `${key}-note` : undefined} {...input} /></div>
       {(hint || error) && <p id={`${key}-note`} className={error ? 'text-[.92rem] font-medium text-[#a3261c]' : 'hint'}>{error ?? hint}</p>}
     </div>)

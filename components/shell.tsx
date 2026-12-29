@@ -10,7 +10,7 @@ export async function Shell({ children }: { children: ReactNode }) {
   if (!me) return (
     <>
       <header className="border-b border-sand"><div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-5 py-2.5"><Logo />
-        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3"><Link href="/shop" className="hidden min-h-11 items-center px-3 font-medium sm:flex">Shop cards</Link><Link href="/login" className="flex min-h-11 items-center px-3 font-medium">Log in</Link><Link href="/signup" className="btn btn-small">Get your postbox</Link></nav></div></header>
+        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3"><Link href="/shop" className="hidden min-h-11 items-center px-3 font-medium sm:flex">Shop cards</Link><Link href="/login" className="flex min-h-11 items-center px-3 font-medium whitespace-nowrap">Log in</Link><Link href="/signup" className="btn btn-small whitespace-nowrap"><span className="sm:hidden">Join</span><span className="max-sm:hidden">Get your postbox</span></Link></nav></div></header>
       <main className="page">{children}</main><Footer />
     </>)
   const asking = (await getFriends()).filter((f) => f.incoming && f.status === 'pending').length
