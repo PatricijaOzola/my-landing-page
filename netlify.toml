@@ -4,3 +4,7 @@ publish = ".next"
 
 [build.environment]
 NODE_VERSION = "22"
+
+# Runs the site's pages. Netlify adds this by itself only for projects created in its own website.
+[[plugins]]
+package = "@netlify/plugin-nextjs"
